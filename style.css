@@ -1,0 +1,1650 @@
+
+/* =========================================
+   OUR LITTLE WORLD
+   A Christmas Gift from Jino to Sarah
+   Stardew Valley inspired pixel style
+========================================= */
+
+/* ---------- 1. GLOBAL SETTINGS ---------- */
+
+:root {
+    --forest: #173b35;
+    --forest-light: #285447;
+    --green: #668b5c;
+    --cream: #fff4dc;
+    --paper: #f7e9c9;
+    --red: #bd5d4b;
+    --red-dark: #914638;
+    --gold: #e9bd69;
+    --brown: #78543b;
+    --dark: #263d32;
+    --snow: #f5f8ed;
+    --soft-green: #dce8d1;
+
+    --pixel-font: "Courier New", monospace;
+    --body-font: Georgia, "Times New Roman", serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: var(--body-font);
+    color: var(--dark);
+    background-color: var(--snow);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+img {
+    max-width: 100%;
+}
+
+::selection {
+    background: var(--gold);
+    color: var(--forest);
+}
+
+
+/* ---------- 2. SNOWFALL ---------- */
+
+#snow-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.snowflake {
+    position: absolute;
+    top: -20px;
+    color: white;
+    opacity: 0.85;
+    font-family: monospace;
+    animation: snowfall linear infinite;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translate3d(0, -20px, 0) rotate(0deg);
+    }
+
+    100% {
+        transform: translate3d(45px, 110vh, 0) rotate(360deg);
+    }
+}
+
+
+/* ---------- 3. HEADER ---------- */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 500;
+    min-height: 76px;
+    padding: 12px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+
+    background: rgba(23, 59, 53, 0.97);
+    color: var(--cream);
+    border-bottom: 4px solid var(--gold);
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12);
+}
+
+.logo {
+    font-family: var(--pixel-font);
+    font-weight: bold;
+    font-size: 14px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 20px;
+}
+
+.main-nav a {
+    font-family: var(--pixel-font);
+    font-size: 11px;
+    color: #e6e9d6;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.main-nav a:hover {
+    color: var(--gold);
+    transform: translateY(-2px);
+}
+
+
+/* ---------- 4. HERO ---------- */
+
+.hero-section {
+    position: relative;
+    min-height: 760px;
+    padding: 100px 20px 75px;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    color: var(--cream);
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(14, 43, 41, 0.15),
+            rgba(14, 43, 41, 0.55)
+        ),
+        linear-gradient(
+            180deg,
+            #173b53 0%,
+            #345f69 45%,
+            #66836e 100%
+        );
+}
+
+.hero-section::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 120px;
+    background:
+        linear-gradient(
+            to top,
+            #f5f8ed,
+            transparent
+        );
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+}
+
+.pixel-label {
+    font-family: var(--pixel-font);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.hero-decoration {
+    font-size: 36px;
+    margin: 20px 0;
+    filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.25));
+}
+
+.hero-content h1 {
+    font-family: var(--pixel-font);
+    font-size: clamp(36px, 7vw, 76px);
+    line-height: 1.3;
+    color: #fff9e8;
+    text-shadow:
+        4px 4px 0 #784c3d,
+        7px 7px 0 rgba(0, 0, 0, 0.25);
+}
+
+.hero-content h1 span {
+    color: #f4c879;
+}
+
+.hero-subtitle {
+    margin-top: 25px;
+    font-size: 20px;
+    font-style: italic;
+}
+
+.hero-message {
+    max-width: 600px;
+    margin: 35px auto;
+    padding: 24px;
+    background: rgba(18, 48, 42, 0.65);
+    border: 3px solid rgba(245, 221, 163, 0.75);
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.18);
+}
+
+.hero-message p {
+    margin: 10px 0;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.hero-signature {
+    margin: 25px 0;
+    font-style: italic;
+    font-size: 17px;
+}
+
+.hero-signature strong {
+    color: var(--gold);
+    font-family: var(--pixel-font);
+}
+
+.pixel-button {
+    display: inline-block;
+    padding: 15px 25px;
+    margin-top: 12px;
+
+    background: var(--red);
+    color: white;
+    border: 3px solid #f6d59a;
+    box-shadow:
+        4px 4px 0 #683e32,
+        inset 2px 2px 0 rgba(255, 255, 255, 0.2);
+
+    font-family: var(--pixel-font);
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.pixel-button:hover {
+    background: #d4755e;
+    transform: translateY(-3px);
+}
+
+.pixel-button:active {
+    transform: translateY(2px);
+    box-shadow: 1px 1px 0 #683e32;
+}
+
+
+/* Pixel village decorations */
+
+.hero-scene {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.pixel-village {
+    position: absolute;
+    bottom: 50px;
+    left: 0;
+    width: 100%;
+    height: 230px;
+    overflow: hidden;
+    background:
+        linear-gradient(
+            to bottom,
+            transparent 0 48%,
+            rgba(23, 59, 53, 0.5) 48% 65%,
+            #eaf0df 65% 100%
+        );
+}
+
+.village-sky {
+    position: absolute;
+    top: 10px;
+    left: 10%;
+    color: white;
+    font-size: 22px;
+    letter-spacing: 35px;
+}
+
+.pixel-moon {
+    position: absolute;
+    top: -10px;
+    right: 18%;
+    font-size: 55px;
+    color: #f9d98b;
+}
+
+.pixel-house {
+    position: absolute;
+    bottom: 65px;
+    left: 18%;
+    font-size: 105px;
+    filter: drop-shadow(5px 5px 0 rgba(0,0,0,0.2));
+}
+
+.pixel-tree {
+    position: absolute;
+    bottom: 58px;
+    right: 20%;
+    font-size: 105px;
+    filter: drop-shadow(4px 4px 0 rgba(0,0,0,0.2));
+}
+
+.pixel-snow {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    color: #fff;
+    font-size: 22px;
+    letter-spacing: 65px;
+}
+
+.scroll-hint {
+    position: absolute;
+    bottom: 20px;
+    z-index: 3;
+    font-family: var(--pixel-font);
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--forest);
+}
+
+
+/* ---------- 5. GENERAL SECTIONS ---------- */
+
+.section {
+    position: relative;
+    padding: 100px 7%;
+}
+
+.section-heading {
+    max-width: 700px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.section-heading .pixel-label {
+    color: var(--red);
+}
+
+.section-heading h2 {
+    font-family: var(--pixel-font);
+    font-size: clamp(24px, 4vw, 38px);
+    line-height: 1.5;
+    color: var(--forest);
+    margin-bottom: 18px;
+}
+
+.section-heading > p:not(.pixel-label) {
+    font-size: 17px;
+    color: #66766a;
+}
+
+.section-note {
+    margin-top: 35px;
+    text-align: center;
+    color: #738273;
+    font-style: italic;
+}
+
+.section:nth-of-type(even) {
+    background: #e9f0e3;
+}
+
+
+/* ---------- 6. FAMILY PHOTOS ---------- */
+
+.family-section {
+    background: #f5f8ed;
+}
+
+.family-grid {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px;
+}
+
+.family-card {
+    padding: 20px;
+    text-align: center;
+    background: var(--cream);
+    border: 3px solid #d4c59f;
+    box-shadow: 6px 6px 0 #c6d4bf;
+}
+
+.photo-placeholder {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #dbe7d3;
+    border: 3px solid #a4b49a;
+}
+
+.photo-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--forest);
+}
+
+.photo-fallback span {
+    font-size: 48px;
+}
+
+.photo-fallback p {
+    font-family: var(--pixel-font);
+    font-weight: bold;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.photo-fallback small {
+    margin-top: 5px;
+    color: #7b8b77;
+}
+
+.family-card h3 {
+    margin-top: 22px;
+    font-family: var(--pixel-font);
+    font-size: 17px;
+    color: var(--forest);
+}
+
+.family-card > p {
+    color: #75856d;
+    margin-top: 5px;
+}
+
+
+/* ---------- 7. CLOCKS ---------- */
+
+.clock-section {
+    background:
+        linear-gradient(180deg, #e9f0e3, #f6f4e6);
+}
+
+.clock-grid {
+    max-width: 950px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 35px;
+}
+
+.clock-card {
+    text-align: center;
+    padding: 40px 20px;
+    border: 4px solid #b8c8a9;
+    box-shadow: 7px 7px 0 #c4d1bb;
+    position: relative;
+    overflow: hidden;
+}
+
+.clock-card.canton {
+    background: linear-gradient(rgba(255, 250, 235, 0.86), rgba(255, 250, 235, 0.86)), url("/./assets/images/ClockCanton.png") center/cover;
+}
+.clock-card.nice {
+    background: linear-gradient(rgba(255, 250, 235, 0.86), rgba(255, 250, 235, 0.86)), url("/./assets/images/ClockNice.png") center/cover;
+}
+
+
+.clock-icon {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.clock-card h3 {
+    font-family: var(--pixel-font);
+    color: var(--forest);
+    font-size: 17px;
+}
+
+.country-name {
+    color: #84917c;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.digital-clock {
+    font-family: var(--pixel-font);
+    font-weight: bold;
+    font-size: clamp(27px, 4vw, 42px);
+    color: var(--red);
+    letter-spacing: 2px;
+}
+
+.clock-date {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #77816e;
+}
+
+.timezone-label {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 5px 12px;
+    background: var(--soft-green);
+    font-family: var(--pixel-font);
+    font-size: 10px;
+    color: var(--forest);
+}
+
+.clock-heart {
+    font-size: 32px;
+    color: var(--red);
+    animation: heartbeat 1.4s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.25);
+    }
+}
+
+
+/* ---------- 8. ADVENT CALENDAR ---------- */
+
+.advent-section {
+    background: #f5f8ed;
+}
+
+.advent-instruction {
+    margin-top: 15px;
+    font-style: italic;
+    color: #788775;
+}
+
+.advent-progress {
+    max-width: 600px;
+    margin: 0 auto 35px;
+    text-align: center;
+    font-family: var(--pixel-font);
+    font-size: 12px;
+    color: var(--forest);
+}
+
+.progress-track {
+    width: 100%;
+    height: 14px;
+    margin-top: 12px;
+    background: #d9e3d2;
+    border: 2px solid #aab99d;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--red);
+    transition: width 0.4s ease;
+}
+
+.advent-grid {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.advent-door {
+    position: relative;
+    min-height: 125px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background: #66865d;
+    border: 4px solid #395b43;
+    box-shadow: 4px 4px 0 #b8c8a9;
+
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.advent-door:hover:not(:disabled) {
+    transform: translateY(-5px);
+    background: #789b6b;
+}
+
+.advent-door .door-number {
+    font-family: var(--pixel-font);
+    font-size: 35px;
+    font-weight: bold;
+}
+
+.advent-door .door-icon {
+    font-size: 21px;
+}
+
+.advent-door .door-label {
+    font-family: var(--pixel-font);
+    font-size: 9px;
+    margin-top: 5px;
+}
+
+.advent-door.locked {
+    background: #a3a99b;
+    border-color: #7b8276;
+    color: #e8eadd;
+    cursor: not-allowed;
+    opacity: 0.75;
+}
+
+.advent-door.locked::after {
+    content: "🔒";
+    position: absolute;
+    right: 8px;
+    top: 7px;
+    font-size: 15px;
+}
+
+.advent-door.opened {
+    background: var(--red);
+    border-color: #874a3e;
+}
+
+.advent-loading {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px;
+    color: #7b8b77;
+}
+
+
+/* Advent modal */
+
+.advent-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    padding: 20px;
+    background: rgba(16, 39, 34, 0.82);
+    justify-content: center;
+    align-items: center;
+}
+
+.advent-modal.active {
+    display: flex;
+}
+
+.advent-modal-content {
+    position: relative;
+    width: min(100%, 520px);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 40px 30px;
+    text-align: center;
+
+    background: var(--cream);
+    border: 5px solid var(--gold);
+    box-shadow: 9px 9px 0 rgba(0, 0, 0, 0.25);
+}
+
+.close-button {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    width: 35px;
+    height: 35px;
+    border: none;
+    background: var(--red);
+    color: white;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.advent-modal-content h3 {
+    font-family: var(--pixel-font);
+    font-size: 22px;
+    color: var(--forest);
+    margin: 15px 0;
+}
+
+.advent-image {
+    width: 100%;
+    min-height: 160px;
+    margin: 20px 0;
+    display: grid;
+    place-items: center;
+    background: #dfe9d5;
+    font-size: 75px;
+    border: 3px solid #b9c9aa;
+}
+
+.advent-image img {
+    max-height: 190px;
+    object-fit: contain;
+}
+
+.advent-message {
+    margin: 20px 0;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.secret-note {
+    margin: 25px 0;
+    padding: 20px;
+    background: #f0e2c6;
+    border-left: 5px solid var(--red);
+    text-align: left;
+}
+
+.secret-note span {
+    font-family: var(--pixel-font);
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--red-dark);
+}
+
+.secret-note p {
+    margin-top: 10px;
+    font-style: italic;
+}
+
+
+/* Christmas special */
+
+.christmas-special {
+    display: none;
+    max-width: 650px;
+    margin: 50px auto 0;
+    padding: 40px 30px;
+    text-align: center;
+    background: #e8eedf;
+    border: 4px solid var(--red);
+    box-shadow: 7px 7px 0 #c5d0b9;
+}
+
+.christmas-special.visible {
+    display: block;
+}
+
+.christmas-special-icon {
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+.christmas-special h3 {
+    font-family: var(--pixel-font);
+    font-size: 24px;
+    color: var(--red-dark);
+    margin-bottom: 20px;
+}
+
+.christmas-special p {
+    margin: 12px 0;
+}
+
+.christmas-special-heart {
+    margin-top: 20px;
+    color: var(--red);
+    font-size: 35px;
+}
+
+
+/* ---------- 9. DISTANCE & MAP ---------- */
+
+
+/* ---------- THE DISTANCE: STATIC SVG MAP ---------- */
+
+.distance-section {
+    background: #e9f0e3;
+}
+
+.map-container {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 15px;
+    background: var(--cream);
+    border: 4px solid #b6c7a6;
+    box-shadow: 7px 7px 0 #c6d4bf;
+}
+
+.map-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px;
+    color: var(--forest);
+    font-family: var(--pixel-font);
+    font-size: 11px;
+}
+
+.world-map {
+    display: block;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+.map-caption {
+    text-align: center;
+    margin: 15px 0 5px;
+    color: #72806d;
+    font-style: italic;
+}
+
+.distance-cards {
+    max-width: 950px;
+    margin: 40px auto 0;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    gap: 20px;
+    align-items: center;
+    text-align: center;
+}
+
+.distance-card {
+    padding: 25px 12px;
+    background: var(--cream);
+    border: 3px solid #b8c8a9;
+}
+
+.distance-card > span {
+    font-size: 38px;
+}
+
+.distance-card h3 {
+    font-family: var(--pixel-font);
+    font-size: 18px;
+    margin: 10px 0;
+    color: var(--forest);
+}
+
+.distance-card p {
+    font-size: 12px;
+    color: #72806d;
+}
+
+.distance-card small {
+    display: block;
+    margin-top: 8px;
+    color: var(--red);
+}
+
+.distance-number strong {
+    display: block;
+    font-family: var(--pixel-font);
+    font-size: clamp(25px, 4vw, 42px);
+    color: var(--red);
+}
+
+.distance-number span {
+    font-family: var(--pixel-font);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.distance-number p {
+    margin-top: 10px;
+    color: #788775;
+    font-style: italic;
+    font-size: 13px;
+}
+
+
+/* ---------- OUR DREAM CHRISTMAS HOME ---------- */
+
+.dream-home-section {
+    background: #f4ead8;
+    padding: 70px 20px;
+}
+
+.dream-home-frame {
+    max-width: 1050px;
+    margin: 35px auto 0;
+    padding: 14px;
+    background: #fff8e8;
+    border: 5px solid #a66d45;
+    box-shadow: 8px 8px 0 #d2b99a;
+}
+
+.dream-home-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 2px solid #d8c3a3;
+}
+
+.dream-home-caption {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 10px 8px;
+    text-align: center;
+    color: #79533a;
+}
+
+.dream-home-caption p {
+    font-family: var(--pixel-font);
+    font-size: 12px;
+    line-height: 2;
+    max-width: 650px;
+}
+
+.dream-home-caption span {
+    color: #c75d55;
+    font-size: 20px;
+}
+
+@media (max-width: 650px) {
+    .distance-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .map-heading {
+        font-size: 8px;
+    }
+
+    .dream-home-frame {
+        padding: 6px;
+        border-width: 3px;
+    }
+
+    .dream-home-caption p {
+        font-size: 10px;
+    }
+}
+
+
+/* ---------- 10. DREAM HOUSE ---------- */
+
+.dream-section {
+    background:
+        linear-gradient(
+            180deg,
+            #eaf0e3,
+            #d8e6d3
+        );
+}
+
+.dream-house {
+    width: min(100%, 540px);
+    margin: 0 auto 55px;
+    filter: drop-shadow(9px 10px 0 rgba(37, 63, 45, 0.15));
+}
+
+.house-roof {
+    position: relative;
+    width: 100%;
+    height: 120px;
+    background: #8d5944;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    border-bottom: 8px solid #654232;
+}
+
+.house-roof span {
+    position: absolute;
+    color: white;
+    font-size: 20px;
+}
+
+.house-roof span:nth-child(1) {
+    left: 20%;
+    top: 55%;
+}
+
+.house-roof span:nth-child(2) {
+    left: 50%;
+    top: 25%;
+}
+
+.house-roof span:nth-child(3) {
+    right: 20%;
+    top: 60%;
+}
+
+.house-body {
+    position: relative;
+    height: 260px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: #d7a66c;
+    border: 8px solid #8b5c3d;
+    border-top: none;
+}
+
+.house-window {
+    width: 90px;
+    height: 95px;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    gap: 5px;
+    background: #f6d68c;
+    border: 8px solid #8b5c3d;
+    box-shadow: inset 0 0 20px rgba(255, 207, 100, 0.5);
+}
+
+.house-window span {
+    font-size: 19px;
+}
+
+.second-window {
+    background: #c4d9db;
+}
+
+.fireplace {
+    width: 100px;
+    height: 125px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #80513c;
+    border: 8px solid #593b31;
+    color: #fff1d5;
+}
+
+.fireplace .fire {
+    font-size: 42px;
+    animation: fire-glow 1s infinite alternate;
+}
+
+.fireplace small {
+    font-family: var(--pixel-font);
+    font-size: 8px;
+}
+
+@keyframes fire-glow {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.15);
+    }
+}
+
+.house-door {
+    position: absolute;
+    bottom: 0;
+    left: calc(50% - 34px);
+    width: 68px;
+    height: 115px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 15px;
+    background: #78503a;
+    border: 6px solid #53372d;
+    border-bottom: none;
+    color: #f4c879;
+    font-size: 22px;
+}
+
+.house-ground {
+    height: 22px;
+    overflow: hidden;
+    background: #f5f8ed;
+    color: white;
+    font-size: 25px;
+    text-align: center;
+}
+
+.dream-family-intro {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.dream-family-intro h3 {
+    font-family: var(--pixel-font);
+    color: var(--forest);
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.dream-family-intro p {
+    color: #788775;
+    font-style: italic;
+}
+
+.dream-family-grid {
+    max-width: 850px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.dream-person {
+    padding: 22px 10px;
+    text-align: center;
+    background: var(--cream);
+    border: 3px solid #b9c9aa;
+    box-shadow: 4px 4px 0 #c5d3bc;
+}
+
+.dream-person.parents {
+    background: #f5dfb6;
+    border-color: #d1a969;
+}
+
+.person-avatar {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.dream-person h4 {
+    font-family: var(--pixel-font);
+    font-size: 12px;
+    color: var(--forest);
+    overflow-wrap: anywhere;
+}
+
+.dream-person small {
+    display: inline-block;
+    margin-top: 8px;
+    font-family: var(--pixel-font);
+    font-size: 9px;
+    color: var(--red);
+}
+
+.dream-caption {
+    margin: 35px auto 0;
+    max-width: 600px;
+    text-align: center;
+    font-style: italic;
+    color: #71806e;
+}
+
+
+/* ---------- 11. RELATIONSHIP COUNTER ---------- */
+
+.together-section {
+    background: #f5f8ed;
+}
+
+.counter-card {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 45px 25px;
+    text-align: center;
+    background: var(--forest);
+    color: var(--cream);
+    border: 5px solid var(--gold);
+    box-shadow: 8px 8px 0 #c6d4bf;
+}
+
+.counter-heart {
+    color: #e98a77;
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.counter-card > p {
+    font-family: var(--pixel-font);
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 35px;
+}
+
+.counter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.counter-item strong {
+    display: block;
+    font-family: var(--pixel-font);
+    font-size: clamp(28px, 5vw, 48px);
+    color: #f5ce80;
+}
+
+.counter-item span {
+    display: block;
+    margin-top: 8px;
+    font-family: var(--pixel-font);
+    font-size: 10px;
+    color: #dce6d1;
+}
+
+.counter-footer {
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.25);
+    font-style: italic;
+    color: #e6e2cc;
+}
+
+.christmas-count {
+    max-width: 500px;
+    margin: 35px auto 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    color: var(--forest);
+    text-align: center;
+}
+
+.christmas-count span {
+    font-size: 35px;
+}
+
+
+/* ---------- 12. LOVE LETTER ---------- */
+
+.letter-section {
+    background:
+        linear-gradient(
+            rgba(233, 240, 227, 0.65),
+            rgba(233, 240, 227, 0.65)
+        ),
+        url("/assets/images/ILY.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.letter-paper {
+    position: relative;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 55px 65px;
+
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0,
+            transparent 37px,
+            rgba(153, 139, 105, 0.12) 38px
+        ),
+        #fff6e3;
+
+    border: 2px solid #d9c9a5;
+    box-shadow:
+        8px 8px 0 #c6d4bf,
+        inset 0 0 25px rgba(183, 153, 103, 0.08);
+}
+
+.letter-decoration {
+    text-align: center;
+    color: var(--red);
+    font-size: 35px;
+    margin-bottom: 25px;
+}
+
+.letter-content {
+    outline: none;
+    color: #4d4a3b;
+    font-family: var(--body-font);
+    font-size: 17px;
+    line-height: 2.2;
+}
+
+.letter-content p {
+    margin-bottom: 18px;
+}
+
+
+.letter-signature {
+    text-align: right;
+    color: var(--red-dark);
+    font-style: italic;
+    font-weight: bold;
+}
+
+.letter-footer {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px dashed #c5b58e;
+    text-align: center;
+    font-family: var(--pixel-font);
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #9a8b6d;
+}
+
+.edit-hint {
+    margin-top: 20px;
+    text-align: center;
+    font-family: var(--pixel-font);
+    font-size: 10px;
+    color: #7c8b74;
+}
+
+
+/* ---------- 13. FINAL MESSAGE ---------- */
+
+.final-section {
+    padding: 100px 20px;
+    text-align: center;
+    color: var(--cream);
+    background:
+        linear-gradient(
+            180deg,
+            #285447,
+            #173b35
+        );
+}
+
+.final-stars {
+    margin-bottom: 35px;
+    color: var(--gold);
+    font-size: 25px;
+    letter-spacing: 8px;
+}
+
+.final-section h2 {
+    font-family: var(--pixel-font);
+    font-size: clamp(24px, 5vw, 42px);
+    line-height: 1.5;
+    color: #f4d18b;
+    margin-bottom: 25px;
+}
+
+.final-section p {
+    font-size: 17px;
+    margin: 12px 0;
+}
+
+.final-heart {
+    margin: 30px 0;
+    font-size: 45px;
+    color: #e98a77;
+    animation: heartbeat 1.4s infinite;
+}
+
+.final-signature {
+    font-style: italic;
+    color: #f3d69e;
+}
+
+
+/* ---------- 14. FOOTER ---------- */
+
+.site-footer {
+    padding: 35px 20px;
+    text-align: center;
+    color: #dbe4d1;
+    background: #102c29;
+    font-size: 13px;
+}
+
+.site-footer p:first-child {
+    margin-bottom: 10px;
+    font-family: var(--pixel-font);
+    font-weight: bold;
+    color: var(--gold);
+    letter-spacing: 2px;
+}
+
+.site-footer small {
+    display: block;
+    margin-top: 10px;
+    color: #aabca5;
+}
+
+
+/* ---------- 15. RESPONSIVE DESIGN ---------- */
+
+@media (max-width: 900px) {
+
+    .site-header {
+        flex-direction: column;
+        padding: 15px 12px;
+    }
+
+    .main-nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .main-nav a {
+        font-size: 10px;
+    }
+
+    .hero-section {
+        min-height: 780px;
+    }
+
+    .advent-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .clock-grid {
+        gap: 15px;
+    }
+
+    .clock-card {
+        padding: 30px 10px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .section {
+        padding: 70px 5%;
+    }
+
+    .site-header {
+        min-height: auto;
+    }
+
+    .logo {
+        font-size: 12px;
+    }
+
+    .main-nav {
+        gap: 10px 14px;
+    }
+
+    .main-nav a {
+        font-size: 9px;
+    }
+
+    .hero-section {
+        min-height: 760px;
+        padding: 80px 15px;
+    }
+
+    .hero-message {
+        padding: 18px;
+    }
+
+    .hero-message p {
+        font-size: 14px;
+    }
+
+    .pixel-house {
+        left: 4%;
+        font-size: 75px;
+    }
+
+    .pixel-tree {
+        right: 5%;
+        font-size: 75px;
+    }
+
+    .family-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .clock-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .clock-heart {
+        font-size: 24px;
+    }
+
+    .clock-card {
+        padding: 30px 15px;
+    }
+
+    .advent-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+
+    .advent-door {
+        min-height: 95px;
+    }
+
+    .advent-door .door-number {
+        font-size: 27px;
+    }
+
+    .advent-door .door-label {
+        font-size: 8px;
+    }
+
+    .distance-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .distance-number {
+        padding: 10px 0;
+    }
+
+    .dream-house {
+        transform: scale(0.9);
+        transform-origin: center;
+        margin-top: -10px;
+        margin-bottom: 25px;
+    }
+
+    .house-body {
+        height: 210px;
+        padding: 10px;
+    }
+
+    .house-window {
+        width: 65px;
+        height: 75px;
+        border-width: 6px;
+    }
+
+    .fireplace {
+        width: 75px;
+        height: 105px;
+        border-width: 6px;
+    }
+
+    .house-door {
+        height: 90px;
+        width: 55px;
+        left: calc(50% - 27px);
+    }
+
+    .dream-family-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .dream-person {
+        padding: 18px 6px;
+    }
+
+    .dream-person h4 {
+        font-size: 10px;
+    }
+
+    .counter-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+
+
+.letter-content:focus {
+    box-shadow: 0 0 0 2px rgba(189, 93, 75, 0.15);
+}
+
+
+    .letter-content {
+        font-size: 15px;
+        line-height: 2;
+    }
+
+    .final-section {
+        padding: 75px 20px;
+    }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+
+.music-btn-float {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 48px;
+  height: 48px;
+  border: 3px solid #b8c8a9;
+  background: #f8f5e8;
+  color: var(--forest);
+  font-size: 18px;
+  border-radius: 50%;
+  box-shadow: 4px 4px 0 #c4d1bb;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 999; /* 保证盖在所有内容上层 */
+}
+.music-btn-float:hover {
+  transform: translate(-2px,-2px);
+  box-shadow: 6px 6px 0 #c4d1bb;
+}
+.music-btn-float:active {
+  transform: translate(2px,2px);
+  box-shadow: 2px 2px 0 #c4d1bb;
+}

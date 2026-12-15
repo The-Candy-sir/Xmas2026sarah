@@ -1,0 +1,793 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#173b35">
+
+    <title>Merry Christmas, Sarah! | Our Little World</title>
+
+    <meta name="description"
+          content="A little Christmas world made with love by Jino for Sarah, Du Canton a Nice.">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Snowfall -->
+    <div id="snow-container" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <header class="site-header">
+        <a href="#home" class="logo">OUR LITTLE WORLD <span>♥</span></a>
+
+        <nav class="main-nav">
+            <a href="#home">Masion</a>
+            <a href="#family">Nos fameiles</a>
+            <a href="#clocks">Temps</a>
+            <a href="#advent">Advent</a>
+            <a href="#distance">Nos masion</a>
+            <a href="#dream">Our Dream</a>
+            <a href="#letter">Mon amour</a>
+        </nav>
+    </header>
+
+
+    <main>
+
+        <!-- =====================================
+             1. CHRISTMAS HOMEPAGE
+        ====================================== -->
+
+        <section id="home" class="hero-section">
+
+            <div class="hero-content">
+
+                <p class="pixel-label">★ DECEMBER 25 2026 · A SPECIAL DAY ★</p>
+
+                <div class="hero-decoration">
+                    ❄ &nbsp; 🎄 &nbsp; ❄
+                </div>
+
+                <h1>Joyeux Noël,<br>
+                    <span>Sarah!</span>
+                </h1>
+
+                <p class="hero-subtitle">
+                    To my favourite femme dan la monde.
+                </p>
+
+                <div class="hero-message">
+                    <p>
+                        Even though thousands of kilometres separate us,
+                        you are toujour close to mon amour.
+                    </p>
+
+                    <p>
+                        Du Canton a Nice, across la montagne,
+                        la mer and the skies, my thoughts always find
+                        their way back to you.
+                    </p>
+
+                    <p>
+                        This little Christmas world is made just for you.
+                    </p>
+                </div>
+
+                <div class="hero-signature">
+                    With all my love,<br>
+                    <strong>Jino ♥</strong>
+                </div>
+
+                <a href="#family" class="pixel-button">
+                    ENTER OUR LITTLE WORLD →
+                </a>
+
+            </div>
+
+            <div class="hero-scene">
+                <!-- CSS will create the pixel Christmas village here -->
+                <div class="pixel-village">
+                    <div class="village-sky">✦　　❄　　✧</div>
+                    <div class="pixel-moon">☾</div>
+                    <div class="pixel-house">🏠</div>
+                    <div class="pixel-tree">🎄</div>
+                    <div class="pixel-snow">❄　❄　❄</div>
+                </div>
+            </div>
+
+            <div class="scroll-hint">
+                ↓ SCROLL TO EXPLORE ↓
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             2. FAMILY PHOTOGRAPHS
+        ====================================== -->
+
+        <section id="family" class="section family-section">
+
+            <div class="section-heading">
+                <p class="pixel-label">OUR MEMORIES</p>
+                <h2>Two Families, One Little World</h2>
+                <p>
+                    Two families, two places, and a future
+                    that we can build together.
+                </p>
+            </div>
+
+            <div class="family-grid">
+
+                <!-- Sarah's family photo -->
+                <article class="family-card">
+
+                    <div class="photo-placeholder">
+                        <img
+                            src="assets/images/SarahFamily.jpg"
+                            alt="Sarah and her family"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        >
+
+
+                    </div>
+
+                    <h3>Sarah's Family</h3>
+                    <p>Nice, France 🇫🇷</p>
+
+                </article>
+
+
+                <!-- Jino's family photo -->
+                <article class="family-card">
+
+                    <div class="photo-placeholder">
+                        <img
+                            src="assets/images/JinoFamily.png"
+                            alt="Jino and his family"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        >
+
+                    </div>
+
+                    <h3>Jino's Family</h3>
+                    <p>Canton, China 🇨🇳</p>
+
+                </article>
+
+            </div>
+
+            <p class="section-note">
+                Different roots, different homes, but love brings us together.
+            </p>
+
+        </section>
+
+
+        <!-- =====================================
+             3. TWO CLOCKS
+        ====================================== -->
+
+        <section id="clocks" class="section clock-section">
+
+            <div class="section-heading">
+                <p class="pixel-label">TWO CITIES, TWO TIME ZONES</p>
+                <h2>Our Time Together</h2>
+                <p>
+                    While one of us is waking up,
+                    the other might be dreaming.
+                </p>
+            </div>
+
+            <div class="clock-grid">
+
+                <article class="clock-card canton">
+
+                    <div class="clock-icon">🐉</div>
+
+                    <h3>Canton</h3>
+                    <p class="country-name">China 🇨🇳</p>
+
+                    <div id="china-clock" class="digital-clock">
+                        --:--:--
+                    </div>
+
+                    <div id="china-date" class="clock-date">
+                        Loading...
+                    </div>
+
+                    <span class="timezone-label">UTC +8</span>
+
+                </article>
+
+
+                <div class="clock-heart">♥</div>
+
+
+                <article class="clock-card nice">
+
+                    <div class="clock-icon">🗼</div>
+
+                    <h3>NICE</h3>
+                    <p class="country-name">France 🇫🇷</p>
+
+                    <div id="france-clock" class="digital-clock">
+                        --:--:--
+                    </div>
+
+                    <div id="france-date" class="clock-date">
+                        Loading...
+                    </div>
+
+                    <span class="timezone-label">
+                        UTC +1
+                    </span>
+
+                </article>
+
+            </div>
+
+            <p class="section-note">
+                No matter the time difference, we share the same sky.
+            </p>
+
+        </section>
+
+
+        <!-- =====================================
+             4. ADVENT CALENDAR
+        ====================================== -->
+
+        <section id="advent" class="section advent-section">
+
+            <div class="section-heading">
+
+                <p class="pixel-label">DECEMBER 1 – 24</p>
+
+                <h2>Our Little Advent Calendar</h2>
+
+                <p>
+                    Twenty-four little surprises,
+                    one for every day before Christmas.
+                </p>
+
+                <p class="advent-instruction">
+                    Open one little door each day.
+                    All doors unlock according to Nice local time.
+                </p>
+
+            </div>
+
+
+            <div class="advent-progress">
+
+                <span id="advent-progress-text">
+                    0 / 24 doors opened
+                </span>
+
+                <div class="progress-track">
+                    <div id="advent-progress-bar"
+                         class="progress-bar"></div>
+                </div>
+
+            </div>
+
+
+            <!-- JavaScript will generate 24 doors here -->
+            <div id="advent-grid" class="advent-grid">
+
+                <div class="advent-loading">
+                    Preparing your Christmas surprises...
+                </div>
+
+            </div>
+
+
+            <!-- Selected Advent surprise -->
+            <div id="advent-modal"
+                 class="advent-modal"
+                 aria-hidden="true">
+
+                <div class="advent-modal-content">
+
+                    <button id="close-advent"
+                            class="close-button"
+                            aria-label="Close">
+                        ×
+                    </button>
+
+                    <p class="pixel-label" id="advent-day-label">
+                        DECEMBER 1
+                    </p>
+
+                    <h3 id="advent-title">
+                        A Little Surprise
+                    </h3>
+
+                    <div id="advent-image"
+                         class="advent-image">
+                        🎄
+                    </div>
+
+                    <p id="advent-message"
+                       class="advent-message">
+                    </p>
+
+                    <div class="secret-note">
+                        <span>💌 A LITTLE SECRET</span>
+                        <p id="advent-secret"></p>
+                    </div>
+
+                    <a id="advent-song"
+                       href="#"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="pixel-button">
+                        LISTEN TO OUR SONG ♫
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Christmas Day special -->
+            <div id="christmas-special"
+                 class="christmas-special">
+
+                <div class="christmas-special-icon">🎄</div>
+
+                <p class="pixel-label">DECEMBER 25</p>
+
+                <h3>Merry Christmas, My Love!</h3>
+
+                <p>
+                    You have opened all 24 little doors.
+                    But the greatest gift is not behind any door.
+                </p>
+
+                <p>
+                    The greatest gift is having you in my life.
+                </p>
+
+                <div class="christmas-special-heart">♥</div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             5. WORLD MAP & DISTANCE
+        ====================================== -->
+
+<!-- THE DISTANCE -->
+<section class="distance-section" id="distance">
+    <div class="section-heading">
+        <span class="section-tag">OUR LITTLE WORLD</span>
+        <h2>The Distance Between Us</h2>
+        <p>Two cities, one heart.</p>
+    </div>
+
+    <div class="map-container">
+        <div class="map-heading">
+            <span>♡ OUR WORLD ♡</span>
+            <span>CHRISTMAS EDITION</span>
+        </div>
+
+        <svg class="world-map" viewBox="0 0 1000 440"
+             xmlns="http://www.w3.org/2000/svg"
+             role="img"
+             aria-label="Illustrated map connecting Nice in France and Canton in China">
+
+            <defs>
+                <pattern id="mapGrid" width="40" height="40"
+                         patternUnits="userSpaceOnUse">
+                    <path d="M40 0H0V40" fill="none"
+                          stroke="#a5b99c" stroke-width="1"
+                          opacity=".35"/>
+                </pattern>
+
+                <filter id="pixelShadow">
+                    <feDropShadow dx="4" dy="4"
+                                   stdDeviation="0"
+                                   flood-color="#526b4b"
+                                   flood-opacity=".5"/>
+                </filter>
+            </defs>
+
+            <!-- Background -->
+            <rect width="1000" height="440" fill="#dce9d5"/>
+            <rect width="1000" height="440" fill="url(#mapGrid)"/>
+
+            <!-- Decorative land shapes: schematic illustration -->
+            <g fill="#91ae86" stroke="#668762" stroke-width="4"
+               stroke-linejoin="round">
+
+                <!-- Europe -->
+                <path d="M75 105 L105 70 L160 77 L185 105
+                         L220 100 L245 130 L230 160
+                         L200 175 L180 210 L145 200
+                         L125 170 L90 165 Z"/>
+
+                <!-- Scandinavia -->
+                <path d="M185 35 L215 25 L240 55
+                         L225 100 L205 115 L185 85 Z"/>
+
+                <!-- Central Asia -->
+                <path d="M255 105 L300 75 L375 85
+                         L420 70 L475 95 L530 80
+                         L585 105 L640 95 L690 120
+                         L735 115 L790 150 L850 165
+                         L875 205 L840 235 L790 220
+                         L750 245 L700 225 L650 240
+                         L590 210 L550 225 L500 195
+                         L440 205 L390 175 L340 185
+                         L300 160 L270 155 Z"/>
+
+                <!-- India / Southeast Asia -->
+                <path d="M555 220 L590 235 L605 280
+                         L580 315 L555 285 L535 250 Z"/>
+
+                <path d="M675 260 L715 270 L735 300
+                         L720 325 L690 310 Z"/>
+
+                <!-- Southern China -->
+                <path d="M745 220 L795 215 L835 235
+                         L850 270 L820 290 L780 275
+                         L750 255 Z"/>
+            </g>
+
+            <!-- Snowy decorative details -->
+            <g fill="#fff9e9" opacity=".9">
+                <circle cx="105" cy="120" r="5"/>
+                <circle cx="300" cy="120" r="4"/>
+                <circle cx="475" cy="145" r="5"/>
+                <circle cx="670" cy="150" r="4"/>
+                <circle cx="900" cy="90" r="5"/>
+                <circle cx="920" cy="330" r="4"/>
+            </g>
+
+            <!-- Connection route -->
+            <path d="M153 179 Q490 -5 850 323"
+                  fill="none"
+                  stroke="#fff9e9"
+                  stroke-width="12"
+                  stroke-dasharray="2 18"
+                  stroke-linecap="square"/>
+
+            <path d="M153 179 Q490 -5 850 323"
+                  fill="none"
+                  stroke="#c75d55"
+                  stroke-width="5"
+                  stroke-dasharray="9 11"
+                  stroke-linecap="square"/>
+
+            <!-- Nice marker -->
+            <g transform="translate(153 179)" filter="url(#pixelShadow)">
+                <rect x="-13" y="-13" width="26" height="26"
+                      fill="#c75d55" stroke="#fff9e9"
+                      stroke-width="4"/>
+                <circle r="5" fill="#fff9e9"/>
+            </g>
+
+            <!-- Canton marker -->
+            <g transform="translate(850 323)" filter="url(#pixelShadow)">
+                <rect x="-13" y="-13" width="26" height="26"
+                      fill="#c75d55" stroke="#fff9e9"
+                      stroke-width="4"/>
+                <circle r="5" fill="#fff9e9"/>
+            </g>
+
+            <!-- City labels -->
+            <g font-family="Arial, sans-serif"
+               font-weight="bold"
+               fill="#344b36">
+
+                <rect x="75" y="205" width="160" height="42"
+                      rx="5" fill="#fff9e9"
+                      stroke="#668762" stroke-width="3"/>
+                <text x="155" y="232" font-size="19"
+                      text-anchor="middle">🇫🇷 NICE</text>
+
+                <rect x="745" y="350" width="210" height="42"
+                      rx="5" fill="#fff9e9"
+                      stroke="#668762" stroke-width="3"/>
+                <text x="850" y="377" font-size="18"
+                      text-anchor="middle">🇨🇳 Canton</text>
+            </g>
+
+            <!-- Decorative hearts -->
+            <g fill="#c75d55" font-size="30">
+                <text x="470" y="105">♥</text>
+                <text x="520" y="125">♥</text>
+            </g>
+
+            <!-- Map footer -->
+            <text x="500" y="420"
+                  text-anchor="middle"
+                  font-family="Arial"
+                  font-size="14"
+                  fill="#668762">
+                CONNECTED BY LOVE · 2026
+            </text>
+        </svg>
+
+        <p class="map-caption">
+            Different places, the same little world.
+        </p>
+    </div>
+
+    <div class="distance-cards">
+        <div class="distance-card">
+            <span>🇫🇷</span>
+            <h3>Nice</h3>
+            <p>43.7102° N, 7.2620° E</p>
+            <small>Sarah's home</small>
+        </div>
+
+        <div class="distance-card distance-number">
+            <strong>9,400 km</strong>
+            <span>BETWEEN US</span>
+            <p>But never far from my heart.</p>
+        </div>
+
+        <div class="distance-card">
+            <span>🇨🇳</span>
+            <h3>Canton</h3>
+            <p>23.1291° N, 113.2644° E</p>
+            <small>Jino's home</small>
+        </div>
+    </div>
+</section>
+
+
+        <!-- =====================================
+             6. OUR DREAM FAMILY
+        ====================================== -->
+
+        
+<!-- OUR DREAM CHRISTMAS HOME -->
+<section class="dream-home-section" id="dream-home">
+
+    <div class="section-heading">
+        <span class="section-tag">A DREAM FOR THE FUTURE</span>
+        <h2>Nos Masion future</h2>
+        <p>Nous avon quatre enfants,un chein,un masion grand</p>
+    </div>
+
+    <div class="dream-home-frame">
+        <img
+            src="assets/images/dream-christmas-home.png"
+            alt="Our imagined future family celebrating Christmas together in a cozy snowy cabin"
+            class="dream-home-image"
+        >
+
+        <div class="dream-home-caption">
+            <span>✦</span>
+            <p>
+                Do you remember all of our kids name.
+                What a pitty we can't name one of them Muhamande 
+            </p>
+            <span>✦</span>
+        </div>
+    </div>
+
+</section>
+
+
+
+        <!-- =====================================
+             7. RELATIONSHIP COUNTER
+        ====================================== -->
+
+        <section id="together" class="section together-section">
+
+            <div class="section-heading">
+
+                <p class="pixel-label">Depuis JULY 9, 2025 a Nuremberg</p>
+
+                <h2>Chaque temps avec toi </h2>
+
+                <p>
+                    From the day our story began,
+                    every moment has been worth remembering.
+                </p>
+
+            </div>
+
+
+            <div class="counter-card">
+
+                <div class="counter-heart">♥</div>
+
+                <p>OUR TIME TOGETHER</p>
+
+                <div class="counter-grid">
+
+                    <div class="counter-item">
+                        <strong id="counter-days">0</strong>
+                        <span>DAYS</span>
+                    </div>
+
+                    <div class="counter-item">
+                        <strong id="counter-hours">00</strong>
+                        <span>HOURS</span>
+                    </div>
+
+                    <div class="counter-item">
+                        <strong id="counter-minutes">00</strong>
+                        <span>MINUTES</span>
+                    </div>
+
+                    <div class="counter-item">
+                        <strong id="counter-seconds">00</strong>
+                        <span>SECONDS</span>
+                    </div>
+
+                </div>
+
+                <div class="counter-footer">
+                    And many more beautiful moments to come.
+                </div>
+
+            </div>
+
+
+            <div class="christmas-count">
+                <span>🎄</span>
+                <p>
+                    Our second Christmas together.
+                    I hope there will be many more.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             8. LOVE LETTER
+        ====================================== -->
+
+        <section id="letter" class="section letter-section">
+
+            <div class="section-heading">
+
+                <p class="pixel-label">A LETTER FROM JINO</p>
+
+                <h2>My Dearest Sarah</h2>
+
+                <p>
+                    Some things are easier to write than to say.
+                </p>
+
+            </div>
+
+
+            <article class="letter-paper">
+
+                <div class="letter-decoration">✉</div>
+
+                <div class="letter-content"
+            
+
+                    <p>My dearest Sarah,</p>
+
+                    <p>
+                        Joyeux noel,Mon anmour!
+                    </p>
+
+                    <p>
+                        Je souhaite I could be beside you right now,
+                        holding your hands, regader the Xmas
+                        lights together, and sharing a warm evening
+                        with you and your parents ,Lea ,Milo .
+                    </p>
+
+                    <p>
+                        Even though we are far away from each other,even Marcon is evil.
+                        I hope this little website can bring you wish ,make you feel I beside you .
+                    </p>
+
+                    <p>
+                        Tu connais, we were originally just two parallel lines.
+                        And you made ours intersect,you are really courage.
+                        This is all arranged by Jesus and Allah,thank God.
+                    </p>
+
+                    <p>
+                        Toutjour dreaming we will have a belle mansion avec trois enfants ,deux chiens et un chat.
+                        Toutjour emsemble,never set appart.
+                    </p>
+
+                    <p>
+                        Until that day comes, please remember:
+                        wherever I am, a part of my heart
+                        will toutjour avec toi.
+                    </p>
+
+                    <p>
+                        我爱你！ Sarah.
+                    </p>
+
+                    <p >
+                        Your forever chein,<br>
+                        唐毅哲 ♥
+                        2026.12.25
+                    </p>
+
+                </div>
+
+                <div class="letter-footer">
+                    MADE WITH LOVE · Canton → NICE
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- =====================================
+             9. FINAL MESSAGE
+        ====================================== -->
+
+        <section class="final-section">
+
+            <div class="final-stars">✦　❄　✧　❄　✦</div>
+
+            <h2>To Sarah, With Love.</h2>
+
+            <p>
+                The world is big, but our little world is beautiful.
+            </p>
+
+            <div class="final-heart">♥</div>
+
+            <p class="final-signature">
+                Merry Christmas, Sarah Oliana Marie Scamuzzi.
+            </p>
+
+            <p>
+                From your Jino, with all my love.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- 右下角悬浮音乐按钮 -->
+<button id="musicBtn" class="music-btn-float">🎵</button>
+<audio id="bgAudio" src="/./assets/audio/XmasSong.MP3" preload="metadata" loop>
+
+
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="site-footer">
+
+        <p>OUR LITTLE WORLD</p>
+
+        <p>
+            Made with ♥ by Tang Yizhe (Jino)
+        </p>
+
+        <p>
+            Canton, China · Nice, France
+        </p>
+
+        <small>Christmas 2026</small>
+
+    </footer>
+
+
+    <!-- Advent and clock functionality -->
+    <script src="script.js"></script>
+
+</body>
+</html>
